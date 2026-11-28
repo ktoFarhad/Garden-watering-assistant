@@ -31,6 +31,15 @@
 #define DEFAULT_PIN_AHT_SCL    9
 #define AHT10_I2C_ADDR         0x38
 
+// LCD 1602 I2C (HW-061 / PCF8574) Configuration
+// Shares I2C bus (SDA=GPIO8, SCL=GPIO9) with AHT10
+#define LCD_I2C_ADDR_PRIMARY    0x27    // Default PCF8574T address
+#define LCD_I2C_ADDR_FALLBACK   0x3F    // Alternate PCF8574AT address
+#define LCD_COLS                16
+#define LCD_ROWS                2
+#define DEFAULT_LCD_REFRESH_MS  1000    // Refresh display every 1 second
+#define DEFAULT_LCD_PAGE_MS     4000    // Alternate screen pages every 4 seconds
+
 // Timing & Threshold Defaults
 #define DEFAULT_START_WATERING_PERCENT  35
 #define DEFAULT_STOP_WATERING_PERCENT   55

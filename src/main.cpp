@@ -3,6 +3,7 @@
 #include "SettingsManager.h"
 #include "WiFiManager.h"
 #include "SensorManager.h"
+#include "DisplayManager.h"
 #include "ValveController.h"
 #include "SafetyManager.h"
 #include "IrrigationManager.h"
@@ -12,6 +13,7 @@
 SettingsManager settings;
 WiFiManager wifiManager;
 SensorManager sensorManager;
+DisplayManager displayManager;
 ValveController valveController;
 SafetyManager safetyManager;
 IrrigationManager irrigationManager;
@@ -48,6 +50,9 @@ void setup() {
   // 3. Initialize Sensors (ADC1 and AHT10 I2C)
   sensorManager.begin(settings);
 
+  // 3a. Initialize optional I2C LCD 1602 (HW-061 / PCF8574) on shared I2C bus
+  displayManager.begin();
+
   // 4. Initialize Safety & Automation
   safetyManager.begin();
   irrigationManager.begin(settings);
@@ -77,6 +82,9 @@ void loop() {
 
   // 5. Irrigation decision logic (Auto mode hysteresis / Manual mode)
   irrigationManager.update(settings, sensorManager, valveController, safetyManager);
+
+  // 5a. Non-blocking LCD 1602 sensor readout refresh
+  displayManager.update(sensorManager, valveController);
 
   // 6. Web server request handling
   webServer.update();
