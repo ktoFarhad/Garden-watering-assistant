@@ -844,7 +844,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
         <line x1="12" y1="9" x2="12" y2="13"></line>
         <line x1="12" y1="17" x2="12.01" y2="17"></line>
       </svg>
-      <div>Сбой датчиков почвы! Проверьте подключение HW-390 (GPIO 4, 5, 6).</div>
+      <div>Сбой датчиков почвы! Проверьте подключение HW-390 (GPIO 4, 3, 1).</div>
     </div>
 
     <!-- Hero Card: Watering Status -->
@@ -917,13 +917,13 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
             <div class="mini-progress"><div class="mini-fill" id="soil1Bar"></div></div>
           </div>
           <div class="sensor-item">
-            <span class="sensor-label">Датчик 2 (G5)</span>
+            <span class="sensor-label">Датчик 2 (G3)</span>
             <div class="sensor-val" id="soil2Percent">--%</div>
             <div class="sensor-adc" id="soil2Adc">ADC: ----</div>
             <div class="mini-progress"><div class="mini-fill" id="soil2Bar"></div></div>
           </div>
           <div class="sensor-item">
-            <span class="sensor-label">Датчик 3 (G6)</span>
+            <span class="sensor-label">Датчик 3 (G1)</span>
             <div class="sensor-val" id="soil3Percent">--%</div>
             <div class="sensor-adc" id="soil3Adc">ADC: ----</div>
             <div class="mini-progress"><div class="mini-fill" id="soil3Bar"></div></div>
@@ -968,7 +968,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
     <div class="card">
       <div class="card-title">
         <span>Управление клапаном</span>
-        <span id="valveRelayState" style="font-size: 0.75rem; color: var(--text-dim);">433 МГц OOK</span>
+        <span id="valveRelayState" style="font-size: 0.75rem; color: var(--text-dim);">Оптопары ON/OFF</span>
       </div>
       <div class="control-section">
         <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">
@@ -1520,4 +1520,4 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(<!DOCTYPE html>
   </script>
 </body>
 </html>
-)rawliteral";
+)rawliteral
