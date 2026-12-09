@@ -22,8 +22,8 @@
 // ---------- Wi-Fi ----------
 // Normally the network is entered on the web page (saved in flash). If you want a
 // default for the very first start, put it here. Leave empty to use the setup network.
-#define WIFI_SSID_DEFAULT "ALHN-AE34"
-#define WIFI_PASSWORD_DEFAULT "qPnu5t3ZHC"
+#define WIFI_SSID_DEFAULT ""
+#define WIFI_PASSWORD_DEFAULT ""
 #define AP_SSID "Garden-Watering-AP"                // open network for first setup, page at 192.168.4.1
 const uint32_t AP_AFTER_MS = 30UL * 1000UL;         // no router for this long -> open the setup network
 const uint32_t AP_OFF_AFTER_MS = 15UL * 1000UL;     // router back for this long -> close it
